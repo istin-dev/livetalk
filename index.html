@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0f1115" />
+    <title>LiveTalk — Free real-time voice translator</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.png" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="logo">LT</span> LiveTalk <small>free real-time interpreter</small></div>
+      <nav class="tabs">
+        <button data-tab="talk" class="active">🗣 Conversation</button>
+        <button data-tab="captions">📝 Live captions</button>
+        <button data-tab="settings">⚙</button>
+      </nav>
+    </header>
+
+    <div id="notice" class="notice" hidden></div>
+
+    <!-- Conversation -->
+    <main id="tab-talk" class="tab active">
+      <section class="side side-b" id="sideB">
+        <div class="side-head">
+          <select id="langB" class="lang"></select>
+          <button class="icon" id="flip" title="Face-to-face mode (rotate this side)">⇅</button>
+        </div>
+        <div class="chat" id="chatB"></div>
+        <div class="live" id="liveB"></div>
+        <button class="mic mic-b" id="micB"><span>🎤</span><b id="micBLabel">Speak</b></button>
+      </section>
+      <section class="side side-a">
+        <div class="side-head">
+          <select id="langA" class="lang"></select>
+          <button class="icon" id="swap" title="Swap languages">⇄</button>
+        </div>
+        <div class="chat" id="chatA"></div>
+        <div class="live" id="liveA"></div>
+        <button class="mic mic-a" id="micA"><span>🎤</span><b id="micALabel">Speak</b></button>
+      </section>
+    </main>
+
+    <!-- Live captions -->
+    <main id="tab-captions" class="tab">
+      <div class="cap-bar">
+        <label>Hear <select id="capFrom" class="lang"></select></label>
+        <span>→</span>
+        <label>Show <select id="capTo" class="lang"></select></label>
+        <button id="capStart" class="primary">● Start</button>
+        <label class="chk"><input type="checkbox" id="capSpeak" /> Speak translation</label>
+        <label class="chk"><input type="checkbox" id="capOrig" checked /> Show original</label>
+        <span class="grow"></span>
+        <button id="capBig" title="Big screen captions">⛶</button>
+        <button id="capCopy">Copy</button>
+        <button id="capTxt">⬇ TXT</button>
+        <button id="capSrt">⬇ SRT</button>
+        <button id="capClear">Clear</button>
+      </div>
+      <div class="stage" id="stage">
+        <div class="cap-now">
+          <div id="capNowOrig" class="orig"></div>
+          <div id="capNowTr" class="tr">Press <b>Start</b> and talk, or play a lecture/meeting near the mic.</div>
+        </div>
+      </div>
+      <div class="transcript" id="transcript"></div>
+    </main>
+
+    <!-- Settings -->
+    <main id="tab-settings" class="tab">
+      <div class="card">
+        <h3>Voice</h3>
+        <label class="chk"><input type="checkbox" id="setSpeak" checked /> Speak translations aloud in Conversation mode</label>
+        <label>Speech speed <input type="range" id="setRate" min="0.6" max="1.6" step="0.05" /> <b id="rateOut"></b></label>
+        <label>Voice engine
+          <select id="setEngine">
+            <option value="auto">Auto: natural device voice → Google voice → any device voice</option>
+            <option value="google">Prefer Google voice</option>
+            <option value="device">Always device voice</option>
+          </select>
+        </label>
+        <label>Voice
+          <select id="setGender">
+            <option value="any">Best available</option>
+            <option value="F">👩 Female</option>
+            <option value="M">👨 Male</option>
+          </select>
+          <button id="testVoice">▶ Test</button>
+        </label>
+        <p class="muted" id="voiceList"></p>
+      </div>
+      <div class="card">
+        <h3>Keep these words in English (never translate)</h3>
+        <textarea id="setKeep" rows="5"></textarea>
+        <p class="muted">Tech words, names and brands stay as-is, e.g. "PyTorch model-ஐ GPU-ல train பண்ணலாம்". CamelCase, ACRONYMS and file names are kept automatically.</p>
+      </div>
+      <div class="card">
+        <h3>About</h3>
+        <p class="muted">100% free: speech recognition is Chrome's built-in Web Speech API, translation is the free Google Translate endpoint, voices are your device's voices or Google's free voice. No account, no API key. Works best in Google Chrome / Microsoft Edge.</p>
+        <button id="clearAll">Clear conversation history</button>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
